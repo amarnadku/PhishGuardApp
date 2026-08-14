@@ -1,6 +1,6 @@
 """
 Database module for Phishing Detection System.
-Handles user authentication, scan history, and admin functionality.
+Handles user authentication and scan history.
 Uses SQLite for simplicity.
 """
 
@@ -66,13 +66,6 @@ def init_db():
     """)
     
     conn.commit()
-    
-    # Create default admin if not exists
-    admin_exists = cursor.execute("SELECT id FROM users WHERE role='admin'").fetchone()
-    if not admin_exists:
-        create_user("admin", "admin@phishguard.com", "admin123", role="admin")
-        print("  Default admin created: admin / admin123")
-    
     conn.close()
 
 

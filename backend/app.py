@@ -1,7 +1,7 @@
 """
 Phishing Website Detection - Flask API Server
 Enhanced with live content analysis.
-Free-to-use version with scan history and admin panel.
+Free-to-use version with live scan history.
 """
 
 import os
@@ -147,11 +147,6 @@ def scanner_page():
 @app.route("/history", methods=["GET"])
 def history_page():
     return send_from_directory(FRONTEND_DIR, "history.html")
-
-
-@app.route("/admin", methods=["GET"])
-def admin_page():
-    return send_from_directory(FRONTEND_DIR, "admin.html")
 
 
 @app.route("/<path:filename>", methods=["GET"])
@@ -397,18 +392,6 @@ def api_predict():
 def api_history():
     scans = get_all_scans()
     return jsonify({"scans": scans})
-
-
-# === ADMIN API ROUTES ===
-
-@app.route("/api/admin/stats", methods=["GET"])
-def api_admin_stats():
-    return jsonify(get_stats())
-
-
-@app.route("/api/admin/scans", methods=["GET"])
-def api_admin_scans():
-    return jsonify({"scans": get_all_scans()})
 
 
 # === THREAT INTELLIGENCE API ===

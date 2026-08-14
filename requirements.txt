@@ -1,0 +1,30 @@
+# Phishing Website Detection - Python Dependencies
+
+# Web Framework
+flask>=3.0.0
+flask-cors>=4.0.0
+
+# Machine Learning
+scikit-learn>=1.5.0
+numpy>=1.26.0
+pandas>=2.2.0
+imbalanced-learn>=0.12.0
+
+# Model Persistence
+joblib>=1.4.0
+
+# Content Analysis (live page fetching and parsing)
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+urllib3>=2.0.0
+
+# WHOIS Domain Age Lookup
+python-whois>=0.9.4
+
+# URL Parsing (standard library, listed for documentation)
+# urllib (built-in)
+# ssl (built-in)
+# socket (built-in)
+
+# Development/Testing
+python-dotenv>=1.0.0

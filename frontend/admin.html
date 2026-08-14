@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - PhishGuard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <nav class="navbar">
+        <a href="/" class="logo">🛡️ PhishGuard</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <div class="nav-links" id="navLinks">
+            <a href="/">Home</a>
+            <a href="/scanner">Scanner</a>
+            <a href="/history">History</a>
+            <a href="/admin" class="active">Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>⚙️ Admin Dashboard</h1>
+                <p>System overview and management</p>
+            </div>
+
+            <!-- Stats -->
+            <div class="dashboard-grid" id="stats-grid">
+                <div class="glass-card stat-card card-3d">
+                    <div class="stat-icon">🔍</div>
+                    <h3 id="stat-scans">-</h3>
+                    <p>Total Scans</p>
+                </div>
+                <div class="glass-card stat-card card-3d">
+                    <div class="stat-icon">⚠️</div>
+                    <h3 id="stat-phishing">-</h3>
+                    <p>Phishing Detected</p>
+                </div>
+                <div class="glass-card stat-card card-3d">
+                    <div class="stat-icon">✅</div>
+                    <h3 id="stat-legit">-</h3>
+                    <p>Legitimate Found</p>
+                </div>
+            </div>
+
+            <!-- Scans Table -->
+            <div id="tab-content" class="glass-card">
+                <div class="loading-overlay">
+                    <div class="spinner spinner-lg"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let scansData = [];
+
+        async function loadDashboard() {
+            try {
+                const [statsRes, scansRes] = await Promise.all([
+                    fetch('/api/admin/stats'),
+                    fetch('/api/admin/scans')
+                ]);
+
+                const stats = await statsRes.json();
+                const scans = await scansRes.json();
+
+                document.getElementById('stat-scans').textContent = stats.total_scans;
+                document.getElementById('stat-phishing').textContent = stats.phishing_detected;
+                document.getElementById('stat-legit').textContent = stats.legitimate_found;
+
+                scansData = scans.scans || [];
+                showScans();
+            } catch (err) {
+                document.getElementById('tab-content').innerHTML = 
+                    '<div class="alert alert-error">Failed to load dashboard data</div>';
+            }
+        }
+
+        function showScans() {
+            let html = `<div class="table-responsive"><table class="data-table"><thead><tr>
+                <th>URL</th><th>Result</th><th>Confidence</th><th>Time</th>
+            </tr></thead><tbody>`;
+            scansData.forEach(s => {
+                const badge = s.prediction === 'legitimate' ? 'badge-safe' : 'badge-danger';
+                const label = s.prediction === 'legitimate' ? '✅ Safe' : '⚠️ Phishing';
+                const date = new Date(s.scanned_at).toLocaleString();
+                const shortUrl = s.url.length > 40 ? s.url.substring(0, 40) + '...' : s.url;
+                html += `<tr>
+                    <td title="${s.url}" style="font-size:0.8rem; word-break:break-all;">${shortUrl}</td>
+                    <td><span class="badge ${badge}">${label}</span></td>
+                    <td>${s.confidence}%</td>
+                    <td style="font-size:0.75rem; white-space:nowrap;">${date}</td>
+                </tr>`;
+            });
+            if (scansData.length === 0) html += '<tr><td colspan="4" style="text-align:center; padding:24px;">No scans yet</td></tr>';
+            html += '</tbody></table></div>';
+            document.getElementById('tab-content').innerHTML = html;
+        }
+
+        loadDashboard();
+    </script>
+    <script src="animations.js" defer></script>
+</body>
+</html>

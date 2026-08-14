@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard - AI-Powered Phishing Detection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+    <div class="particles" id="particles"></div>
+
+    <!-- ============ PARALLAX DEPTH SCENE (scroll-reactive) ============ -->
+    <div class="parallax-scene" id="parallaxScene" aria-hidden="true">
+        <div class="p-aurora" data-parallax="-0.06"></div>
+        <div class="p-blob p-blob-1" data-parallax="-0.14"></div>
+        <div class="p-blob p-blob-2" data-parallax="0.10"></div>
+        <div class="p-blob p-blob-3" data-parallax="0.18"></div>
+        <div class="p-grid-plane" data-parallax="-0.05" data-parallax-base="perspective(500px) rotateX(60deg)"></div>
+        <div class="p-ring p-ring-1" data-parallax="0.12" data-parallax-rotate="0.04"></div>
+        <div class="p-ring p-ring-2" data-parallax="-0.20" data-parallax-rotate="-0.06"></div>
+        <div class="p-shield" data-parallax="-0.09" data-parallax-rotate="0.015">🛡️</div>
+        <span class="p-glyph" data-parallax="0.22" style="top:18%; left:10%;">🔒</span>
+        <span class="p-glyph" data-parallax="-0.28" style="top:30%; left:84%;">⚠️</span>
+        <span class="p-glyph" data-parallax="0.16" style="top:58%; left:6%;">@</span>
+        <span class="p-glyph" data-parallax="-0.18" style="top:72%; left:90%;">#</span>
+        <span class="p-glyph" data-parallax="0.26" style="top:84%; left:22%;">&lt;/&gt;</span>
+        <span class="p-glyph" data-parallax="-0.24" style="top:12%; left:60%;">🎣</span>
+    </div>
+
+    <nav class="navbar">
+        <a href="/" class="logo">🛡️ PhishGuard</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <div class="nav-links" id="navLinks">
+            <a href="/" class="active">Home</a>
+            <a href="/scanner">Scanner</a>
+            <a href="/history">History</a>
+            <a href="/admin">Admin</a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="hero">
+            <h1>Detect Phishing Websites<br>With <span class="gradient-text">AI Intelligence</span></h1>
+            <p>Protect yourself from cyber threats with our advanced machine learning system. Analyze any URL in real-time and get instant results powered by Random Forest & SVM algorithms.</p>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <a href="/scanner" class="btn btn-primary btn-lg">Start Scanning Free</a>
+                <a href="/history" class="btn btn-secondary btn-lg">View History</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-value" data-count="97.8" data-suffix="%">0%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" data-count="10">0</div>
+                    <div class="stat-label">Features Analyzed</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">&lt;1s</div>
+                    <div class="stat-label">Response Time</div>
+                </div>
+            </div>
+            <a href="#how-it-works" class="scroll-cue" aria-label="Scroll down to learn more">
+                <span class="scroll-cue-text">Scroll to explore</span>
+                <span class="scroll-cue-chevron"></span>
+            </a>
+        </div>
+
+        <div class="container">
+            <h2 class="section-title text-center" data-reveal="fade-up" style="font-size:2rem; margin-bottom:12px; color:var(--text);">Why <span class="gradient-text">PhishGuard</span>?</h2>
+            <p data-reveal="fade-up" data-reveal-delay="100" style="text-align:center; color:var(--muted); max-width:520px; margin:0 auto 48px;">Built with a security-first mindset and powered by machine learning.</p>
+            <div class="feature-cards-grid" data-reveal-stagger style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+                <div class="glass-card card-3d">
+                    <div style="font-size: 2rem; margin-bottom: 16px;">🤖</div>
+                    <h3 style="margin-bottom: 8px;">Dual ML Models</h3>
+                    <p style="color: var(--gray); font-size: 0.9rem;">Random Forest & SVM working together to classify URLs with maximum accuracy and minimal false positives.</p>
+                </div>
+                <div class="glass-card card-3d">
+                    <div style="font-size: 2rem; margin-bottom: 16px;">⚡</div>
+                    <h3 style="margin-bottom: 8px;">Real-Time Analysis</h3>
+                    <p style="color: var(--gray); font-size: 0.9rem;">Get instant results. Our system extracts and analyzes 10 URL features in milliseconds.</p>
+                </div>
+                <div class="glass-card card-3d">
+                    <div style="font-size: 2rem; margin-bottom: 16px;">🔒</div>
+                    <h3 style="margin-bottom: 8px;">Free & Open Access</h3>
+                    <p style="color: var(--gray); font-size: 0.9rem;">No login required. Scan any URL instantly without creating an account or signing in.</p>
+                </div>
+                <div class="glass-card card-3d">
+                    <div style="font-size: 2rem; margin-bottom: 16px;">🧬</div>
+                    <h3 style="margin-bottom: 8px;">DOM Temporal Tracking</h3>
+                    <p style="color: var(--gray); font-size: 0.9rem;">Catches evasive phishing kits that use delayed rendering by watching how a page mutates over time.</p>
+                </div>
+                <div class="glass-card card-3d">
+                    <div style="font-size: 2rem; margin-bottom: 16px;">🎯</div>
+                    <h3 style="margin-bottom: 8px;">Threat Intelligence</h3>
+                    <p style="color: var(--gray); font-size: 0.9rem;">Get server geolocation, TLD risk, and one-click reporting to cyber crime authorities.</p>
+                </div>
+                <div class="glass-card card-3d">
+                    <div style="font-size: 2rem; margin-bottom: 16px;">📊</div>
+                    <h3 style="margin-bottom: 8px;">Explainable Results</h3>
+                    <p style="color: var(--gray); font-size: 0.9rem;">See exactly which features triggered detection with a transparent, feature-by-feature breakdown.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ THREAT LANDSCAPE BAND ============ -->
+        <section class="section threat-band">
+            <div class="container">
+                <h2 class="section-title text-center" data-reveal="fade-up">The Threat Is <span class="gradient-text">Real</span></h2>
+                <p class="section-sub" data-reveal="fade-up" data-reveal-delay="100">Phishing remains the number one entry point for cyber attacks worldwide.</p>
+                <div class="stat-band" data-reveal-stagger>
+                    <div class="stat-band-item">
+                        <div class="stat-band-value" data-count="3.4" data-suffix="B">0</div>
+                        <div class="stat-band-label">Phishing emails sent every day</div>
+                    </div>
+                    <div class="stat-band-item">
+                        <div class="stat-band-value" data-count="90" data-suffix="%">0</div>
+                        <div class="stat-band-label">Of breaches begin with phishing</div>
+                    </div>
+                    <div class="stat-band-item">
+                        <div class="stat-band-value" data-prefix="$" data-count="4.9" data-suffix="M">0</div>
+                        <div class="stat-band-label">Average cost of a data breach</div>
+                    </div>
+                    <div class="stat-band-item">
+                        <div class="stat-band-value" data-count="1.4" data-suffix="M">0</div>
+                        <div class="stat-band-label">New phishing sites each month</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ HOW IT WORKS ============ -->
+        <section class="section how-section" id="how-it-works">
+            <div class="container">
+                <h2 class="section-title text-center" data-reveal="fade-up">How <span class="gradient-text">PhishGuard</span> Works</h2>
+                <p class="section-sub" data-reveal="fade-up" data-reveal-delay="100">Three steps between you and a malicious link.</p>
+                <div class="steps">
+                    <div class="step-line"><div class="step-line-fill" id="stepLineFill"></div></div>
+                    <div class="step" data-reveal="fade-up">
+                        <div class="step-num">1</div>
+                        <div class="step-icon">🔗</div>
+                        <h3>Paste any URL</h3>
+                        <p>Drop a suspicious link into the scanner. No signup, no friction, no waiting.</p>
+                    </div>
+                    <div class="step" data-reveal="fade-up" data-reveal-delay="140">
+                        <div class="step-num">2</div>
+                        <div class="step-icon">🧠</div>
+                        <h3>AI analyzes 30+ signals</h3>
+                        <p>URL structure, page content, SSL, domain age and live threat feeds are scored in real time.</p>
+                    </div>
+                    <div class="step" data-reveal="fade-up" data-reveal-delay="280">
+                        <div class="step-num">3</div>
+                        <div class="step-icon">✅</div>
+                        <h3>Get an instant verdict</h3>
+                        <p>A clear safe or phishing call, backed by a transparent feature-by-feature breakdown.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ DEFENSE IN DEPTH ============ -->
+        <section class="section layers-section">
+            <div class="container">
+                <h2 class="section-title text-center" data-reveal="fade-up">Defense in <span class="gradient-text">Depth</span></h2>
+                <p class="section-sub" data-reveal="fade-up" data-reveal-delay="100">Multiple independent detection layers converge into one confident verdict.</p>
+                <div class="layers" data-reveal-stagger>
+                    <div class="layer-row">
+                        <div class="layer-icon">🤖</div>
+                        <div class="layer-body">
+                            <h3>Machine Learning Core</h3>
+                            <p>Random Forest &amp; SVM models trained on thousands of phishing and legitimate URLs.</p>
+                        </div>
+                        <div class="layer-bar"><span style="--w:97%"></span><em>97%</em></div>
+                    </div>
+                    <div class="layer-row">
+                        <div class="layer-icon">🔍</div>
+                        <div class="layer-body">
+                            <h3>Content Inspection</h3>
+                            <p>Detects fake login forms, brand impersonation and obfuscated scripts inside the page.</p>
+                        </div>
+                        <div class="layer-bar"><span style="--w:92%"></span><em>92%</em></div>
+                    </div>
+                    <div class="layer-row">
+                        <div class="layer-icon">🌐</div>
+                        <div class="layer-body">
+                            <h3>Domain Intelligence</h3>
+                            <p>WHOIS domain age and TLD risk expose freshly registered phishing infrastructure.</p>
+                        </div>
+                        <div class="layer-bar"><span style="--w:88%"></span><em>88%</em></div>
+                    </div>
+                    <div class="layer-row">
+                        <div class="layer-icon">📡</div>
+                        <div class="layer-body">
+                            <h3>Live Threat Feeds</h3>
+                            <p>Cross-checked against PhishTank, OpenPhish and Google Safe Browsing in real time.</p>
+                        </div>
+                        <div class="layer-bar"><span style="--w:95%"></span><em>95%</em></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ FINAL CTA ============ -->
+        <section class="section cta-section">
+            <div class="container">
+                <div class="cta-card" data-reveal="zoom-in">
+                    <div class="cta-glow"></div>
+                    <h2>Ready to scan your first URL?</h2>
+                    <p>It's free, instant, and no account required. Stay one step ahead of the phish.</p>
+                    <a href="/scanner" class="btn btn-primary btn-lg">⚡ Launch the Scanner</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Generate particles
+        const particlesEl = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDelay = Math.random() * 15 + 's';
+            p.style.animationDuration = (10 + Math.random() * 20) + 's';
+            particlesEl.appendChild(p);
+        }
+    </script>
+    <script src="animations.js" defer></script>
+</body>
+</html>

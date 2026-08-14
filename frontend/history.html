@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan History - PhishGuard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <nav class="navbar">
+        <a href="/" class="logo">🛡️ PhishGuard</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <div class="nav-links" id="navLinks">
+            <a href="/">Home</a>
+            <a href="/scanner">Scanner</a>
+            <a href="/history" class="active">History</a>
+            <a href="/admin">Admin</a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>📋 Scan History</h1>
+                <p>Your recent URL scan results</p>
+            </div>
+
+            <div id="history-content">
+                <div class="loading-overlay">
+                    <div class="spinner spinner-lg"></div>
+                    <p>Loading history...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function loadHistory() {
+            try {
+                const res = await fetch('/api/history');
+                const data = await res.json();
+                renderHistory(data.scans);
+            } catch (err) {
+                document.getElementById('history-content').innerHTML = 
+                    '<div class="alert alert-error">Failed to load history</div>';
+            }
+        }
+
+        function renderHistory(scans) {
+            if (!scans || scans.length === 0) {
+                document.getElementById('history-content').innerHTML = `
+                    <div class="glass-card text-center" style="padding: 60px;">
+                        <p style="font-size: 3rem; margin-bottom: 16px;">🔍</p>
+                        <h3>No scans yet</h3>
+                        <p style="color: var(--gray); margin: 12px 0;">Start scanning URLs to see your history here</p>
+                        <a href="/scanner" class="btn btn-primary">Go to Scanner</a>
+                    </div>`;
+                return;
+            }
+
+            let html = '<div class="history-list">';
+            scans.forEach(scan => {
+                const isSafe = scan.prediction === 'legitimate';
+                const badge = isSafe 
+                    ? '<span class="badge badge-safe">✅ Safe</span>'
+                    : '<span class="badge badge-danger">⚠️ Phishing</span>';
+                const date = new Date(scan.scanned_at).toLocaleString();
+
+                html += `
+                    <div class="history-item glass-card" style="padding: 16px 20px;">
+                        <div style="flex: 1;">
+                            <div class="url-text">${scan.url}</div>
+                            <div class="time-text">${date}</div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            ${badge}
+                            <span style="font-weight: 700; font-size: 0.85rem;">${scan.confidence}%</span>
+                        </div>
+                    </div>`;
+            });
+            html += '</div>';
+            document.getElementById('history-content').innerHTML = html;
+        }
+
+        loadHistory();
+    </script>
+    <script src="animations.js" defer></script>
+</body>
+</html>
